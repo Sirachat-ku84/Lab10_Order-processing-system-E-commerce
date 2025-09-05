@@ -1,0 +1,15 @@
+package FactoryMethodPattern;
+
+import FactoryMethodPattern.ConcreteShipments.ExpressShipment;
+import FactoryMethodPattern.ConcreteShipments.StandardShipment;
+
+public class ShipmentFactory {
+    public Shipment createShipment(String type){
+        if ("STANDARD".equalsIgnoreCase(type)) {
+            return new StandardShipment();
+        } else if ("EXPRESS".equalsIgnoreCase(type)) {
+            return new ExpressShipment();
+        }
+        throw new IllegalArgumentException("Unknow shipment");
+    }
+}

@@ -1,0 +1,24 @@
+package DecoratorPattern.ConcreteDecorators;
+
+import DataModels.Order;
+import DecoratorPattern.ShipmentDecorator;
+import FactoryMethodPattern.Shipment;
+
+public class InsuranceDecorator extends ShipmentDecorator{
+    private final Order order;
+
+    public InsuranceDecorator(Shipment wrappedShipment, Order order) {
+        super(wrappedShipment);
+        this.order = order;
+    }
+    
+    @Override
+    public String getInfo() {
+        return super.getInfo() + " + Insurance";
+    }
+
+    @Override
+    public double getCost() {
+        return super.getCost() + (order.getTotalPrice() * 0.10);
+    }
+}
